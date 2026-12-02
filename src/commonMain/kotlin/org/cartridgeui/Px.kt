@@ -135,7 +135,7 @@ class Px(private val surface: CartSurface) {
         val cw = textWidth(label) + 4
         rect(x + 1, y, cw - 2, 9, color)
         rect(x, y + 1, cw, 7, color)
-        text(label, x + 2, y + 1, Cart.INK)
+        text(label, x + 2, y + 1, Cart.ON_ACCENT)
         return cw
     }
 
@@ -153,7 +153,7 @@ class Px(private val surface: CartSurface) {
         rect(x, y, bw, bh, Cart.INK)
         rect(x + 1, y + 1, bw - 2, bh - 2, if (lit) accent else Cart.DEEP)
         rect(x + 1, y + bh - 2, bw - 2, 1, if (lit) Cart.DEEP else Cart.BAR)
-        val tc = if (lit) Cart.INK else if (focused) (if (held) Cart.WHITE else Cart.GOLD) else Cart.BONE
+        val tc = if (lit) Cart.ON_ACCENT else if (focused) (if (held) Cart.WHITE else Cart.GOLD) else Cart.BONE
         textCenter(label, x + bw / 2, y + (bh - CartFont.HEIGHT) / 2, tc)
         if (focused) cursor(x - 1, y - 1, bw + 2, bh + 2, held)
     }

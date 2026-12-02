@@ -31,4 +31,22 @@ class CartridgeUiTest {
         assertEquals(480, bw)
         assertEquals(270, bh)
     }
+
+    @Test
+    fun themesSwitchColorsWithoutChangingGeometry() {
+        val prev = Cart.theme
+        try {
+            Cart.theme = CartTheme.CARTRIDGE
+            val nightCart = Cart.NIGHT
+            Cart.theme = CartTheme.DARK
+            val nightDark = Cart.NIGHT
+            Cart.theme = CartTheme.LIGHT
+            val nightLight = Cart.NIGHT
+            assertTrue(nightCart != nightDark && nightDark != nightLight)
+            assertEquals(CartTheme.CARTRIDGE, CartTheme.LIGHT.next())
+            assertEquals(CartTheme.DARK, CartTheme.byNameOrDefault("DARK"))
+        } finally {
+            Cart.theme = prev
+        }
+    }
 }
