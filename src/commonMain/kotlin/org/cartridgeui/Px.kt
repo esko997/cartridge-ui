@@ -146,8 +146,25 @@ class Px(private val surface: CartSurface) {
         rect(x + cw - 4, y + ch - 1, 4, 1, color); rect(x + cw - 1, y + ch - 4, 1, 4, color)
     }
 
-    fun cursor(x: Int, y: Int, cw: Int, ch: Int, held: Boolean) =
-        corners(x - blink, y - blink, cw + 2 * blink, ch + 2 * blink, if (held) Cart.WHITE else Cart.GOLD)
+    fun cursor(x: Int, y: Int, cw: Int, ch: Int, held: Boolean) {
+        val bx = x - blink
+        val by = y - blink
+        val bw = cw + 2 * blink
+        val bh = ch + 2 * blink
+        val fg = if (held) Cart.WHITE else Cart.GOLD
+        val bg = Cart.INK
+        val len = 5
+        // High-contrast 1px ink halo behind bold 2px corner brackets (crisp across dark & light themes)
+        rect(bx - 1, by - 1, len + 2, 3, bg); rect(bx - 1, by - 1, 3, len + 2, bg)
+        rect(bx + bw - len - 1, by - 1, len + 2, 3, bg); rect(bx + bw - 2, by - 1, 3, len + 2, bg)
+        rect(bx - 1, by + bh - 2, len + 2, 3, bg); rect(bx - 1, by + bh - len - 1, 3, len + 2, bg)
+        rect(bx + bw - len - 1, by + bh - 2, len + 2, 3, bg); rect(bx + bw - 2, by + bh - len - 1, 3, len + 2, bg)
+        // Bold 2px bright brackets
+        rect(bx, by, len, 2, fg); rect(bx, by, 2, len, fg)
+        rect(bx + bw - len, by, len, 2, fg); rect(bx + bw - 2, by, 2, len, fg)
+        rect(bx, by + bh - 2, len, 2, fg); rect(bx, by + bh - len, 2, len, fg)
+        rect(bx + bw - len, by + bh - 2, len, 2, fg); rect(bx + bw - 2, by + bh - len, 2, len, fg)
+    }
 
     fun button(x: Int, y: Int, bw: Int, bh: Int, label: String, lit: Boolean, accent: Int, focused: Boolean, held: Boolean) {
         rect(x, y, bw, bh, Cart.INK)
